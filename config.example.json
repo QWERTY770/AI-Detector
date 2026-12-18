@@ -1,0 +1,62 @@
+{
+  "network": {
+    "proxy": "auto",
+    "connect_timeout_s": 8
+  },
+  "vision_models": {
+    "screening": {
+      "label": "初筛 · DeepSeek Flash",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "api_key": "",
+      "api_key_env": "AIDETECTOR_SCREENING_API_KEY",
+      "api_key_file": "key-deepseek.txt",
+      "timeout_s": 150,
+      "max_tokens": 3000
+    },
+    "light": {
+      "label": "轻量视觉 · Sol",
+      "base_url": "https://surplustoken.com/v1",
+      "model": "gpt-6.2-sol",
+      "api_key": "",
+      "api_key_env": "AIDETECTOR_LIGHT_API_KEY",
+      "api_key_file": "key.txt",
+      "timeout_s": 200,
+      "max_tokens": 900
+    },
+    "flagship": {
+      "label": "旗舰精查 · Astra",
+      "base_url": "https://surplustoken.com/v1",
+      "model": "gpt-6.3-astra",
+      "api_key": "",
+      "api_key_env": "AIDETECTOR_FLAGSHIP_API_KEY",
+      "api_key_file": "key.txt",
+      "timeout_s": 200,
+      "max_tokens": 900
+    }
+  },
+  "models": {
+    "smogy": {
+      "dir": "models/smogy",
+      "file": "model.onnx",
+      "onnx_threads": 4
+    },
+    "community_forensics": {
+      "dir": "models/community_forensics",
+      "file": "model.onnx",
+      "onnx_threads": 4
+    }
+  },
+  "online": {
+    "wasitai_timeout_s": 55,
+    "illuminarty_timeout_s": 65,
+    "isgenai_timeout_s": 70,
+    "hf_space_timeout_s": 100,
+    "isgenai_max_retries": 1
+  },
+  "vlm": {
+    "max_side": 896,
+    "jpeg_quality": 85
+  },
+  "reports_dir": "reports"
+}

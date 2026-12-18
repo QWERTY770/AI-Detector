@@ -1,0 +1,7 @@
+requests>=2.32
+Pillow>=11
+numpy>=2.0
+onnxruntime>=1.20
+PyQt5>=5.15,<6
+c2pa-python==0.39.1
+toml>=0.10.2

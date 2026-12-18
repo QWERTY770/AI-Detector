@@ -1,0 +1,22 @@
+# User-provided secrets: never commit or package these.
+key*.txt
+.env
+config.json
+
+# Local caches, virtual environments and generated analysis runs.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+_test_tmp/
+.pytest_tmp/
+_research_cache/
+reports/
+*.part
+
+# Large model files
+community_forensics
+smogy
+c2pa*/
+!tests/fixtures/c2pa
+toml*/

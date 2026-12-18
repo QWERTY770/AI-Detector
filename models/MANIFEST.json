@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "note": "Pinned Hugging Face revisions and SHA-256 checksums for the two locally executed ONNX models.",
+  "models": {
+    "smogy": {
+      "name": "SMOGY AI-image detector (ONNX)",
+      "model_id": "onnx-community/SMOGY-Ai-images-detector-ONNX",
+      "base_model": "Smogy/SMOGY-Ai-images-detector",
+      "revision": "3c65d8c3464715af0ae7bcd776740935a7d6217d",
+      "source_url": "https://huggingface.co/onnx-community/SMOGY-Ai-images-detector-ONNX",
+      "license": "CC-BY-NC-4.0",
+      "license_note": "Non-commercial use only. See the model card in models/smogy/README.md.",
+      "files": [
+        {
+          "path": "models/smogy/model.onnx",
+          "size": 351983641,
+          "sha256": "51bd73cb17e68cde821eda4b978ef63b3ae4063e25b79a2c99bf84399988ea39",
+          "download_url": "https://huggingface.co/onnx-community/SMOGY-Ai-images-detector-ONNX/resolve/3c65d8c3464715af0ae7bcd776740935a7d6217d/onnx/model.onnx?download=true",
+          "required": true
+        },
+        {
+          "path": "models/smogy/config.json",
+          "sha256": "29118e0590a9758697ce0f8fec8386df165bea9dd249ed8cdc7457b85f255ca4",
+          "download_url": "https://huggingface.co/onnx-community/SMOGY-Ai-images-detector-ONNX/resolve/3c65d8c3464715af0ae7bcd776740935a7d6217d/config.json?download=true",
+          "required": true
+        },
+        {
+          "path": "models/smogy/preprocessor_config.json",
+          "sha256": "c8bd311d0271406c794bbc133ca706780f6d94c4c337999793356a191d3c1167",
+          "download_url": "https://huggingface.co/onnx-community/SMOGY-Ai-images-detector-ONNX/resolve/3c65d8c3464715af0ae7bcd776740935a7d6217d/preprocessor_config.json?download=true",
+          "required": false
+        },
+        {
+          "path": "models/smogy/README.md",
+          "sha256": "a5e774264e86e815e9813fc50f11e015f49a9ac5aa521c8c6949fd77690a6759",
+          "download_url": "https://huggingface.co/onnx-community/SMOGY-Ai-images-detector-ONNX/resolve/3c65d8c3464715af0ae7bcd776740935a7d6217d/README.md?download=true",
+          "required": false
+        }
+      ]
+    },
+    "community_forensics": {
+      "name": "Community Forensics low-quality detector (2026-08)",
+      "model_id": "Thermostatic/community-forensics-low-quality-detector-2026-08",
+      "base_model": "OwensLab/commfor-model-384 via Thermostatic/community-forensics-frontier-detector-2026-08",
+      "revision": "6fca3e7f4365363ee5c0fdb1a17d73917d54413d",
+      "source_url": "https://huggingface.co/Thermostatic/community-forensics-low-quality-detector-2026-08",
+      "license": "MIT",
+      "license_note": "Community fine-tune from an MIT-licensed base; not an official OwensLab release.",
+      "files": [
+        {
+          "path": "models/community_forensics/model.onnx",
+          "size": 43778110,
+          "sha256": "88ca8e90e5ab33e6e13887124614e14ba96d7c8cc9ecb21505b63cdc6549ff17",
+          "download_url": "https://huggingface.co/Thermostatic/community-forensics-low-quality-detector-2026-08/resolve/6fca3e7f4365363ee5c0fdb1a17d73917d54413d/community_forensics_low_quality_fp16.onnx?download=true",
+          "required": true
+        },
+        {
+          "path": "models/community_forensics/config.json",
+          "sha256": "197f9b4eeab94c90941accbfecb12a816a9f94adb0ba78b500fb4383851cef0d",
+          "download_url": "https://huggingface.co/Thermostatic/community-forensics-low-quality-detector-2026-08/resolve/6fca3e7f4365363ee5c0fdb1a17d73917d54413d/config.json?download=true",
+          "required": true
+        },
+        {
+          "path": "models/community_forensics/calibrator.json",
+          "sha256": "d2992b477fb33ea911b5b66e025558b715cc847755382fd60b14321bb7c84d00",
+          "download_url": "https://huggingface.co/Thermostatic/community-forensics-low-quality-detector-2026-08/resolve/6fca3e7f4365363ee5c0fdb1a17d73917d54413d/calibrator.json?download=true",
+          "required": false
+        },
+        {
+          "path": "models/community_forensics/README.md",
+          "sha256": "669d98493543d2481aff61f6b9efa1ad35500ee54e88bd5daad1e3cea1c8c845",
+          "download_url": "https://huggingface.co/Thermostatic/community-forensics-low-quality-detector-2026-08/resolve/6fca3e7f4365363ee5c0fdb1a17d73917d54413d/README.md?download=true",
+          "required": false
+        }
+      ]
+    }
+  }
+}

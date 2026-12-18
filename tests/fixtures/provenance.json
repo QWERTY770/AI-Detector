@@ -1,0 +1,125 @@
+{
+  "description": "Small smoke/regression fixtures. Labels describe each source dataset's metadata, not an independent authenticity certification.",
+  "generated": [
+    {
+      "file": "generated/flux2_pro.jpg",
+      "generator": "FLUX.2-pro",
+      "source_dataset": "Qwen-Image-Bench",
+      "source_license": "Apache-2.0",
+      "source_repo": "Qwen/Qwen-Image-Bench",
+      "prompt": "A disassembled mechanical watch sits on a black workbench. A watchmaker uses tweezers to pick up a gear. A close-up of the tweezers picking up the gear reveals the silver and dark gray tones, the precise structure of the components, and the clear details of the metal edges.",
+      "sample_id": "98c1da5822b4580347a36daba3903dd274a578234ad9742eee7250cd06c53819",
+      "source": "Thermostatic/frontier-synthetic-images-2026 (Hugging Face dataset viewer cached asset)",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "generated/gpt_image_15.jpg",
+      "generator": "GPT-Image-1.5",
+      "source_dataset": "Qwen-Image-Bench",
+      "source_license": "Apache-2.0",
+      "source_repo": "Qwen/Qwen-Image-Bench",
+      "prompt": "A disassembled mechanical watch sits on a black workbench. A watchmaker uses tweezers to pick up a gear. A close-up of the tweezers picking up the gear reveals the silver and dark gray tones, the precise structure of the components, and the clear details of the metal edges.",
+      "sample_id": "cc0019476f4e26632d9c067143434f5e7b1ed67ee8dd535072b1ba2a05be0db3",
+      "source": "Thermostatic/frontier-synthetic-images-2026 (Hugging Face dataset viewer cached asset)",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "generated/gpt_image_1.jpg",
+      "generator": "GPT-Image-1",
+      "source_dataset": "Qwen-Image-Bench",
+      "source_license": "Apache-2.0",
+      "source_repo": "Qwen/Qwen-Image-Bench",
+      "prompt": "A disassembled mechanical watch sits on a black workbench. A watchmaker uses tweezers to pick up a gear. A close-up of the tweezers picking up the gear reveals the silver and dark gray tones, the precise structure of the components, and the clear details of the metal edges.",
+      "sample_id": "77702e9b85786547e7662f34eb325bef267718487eb7e88347de78e63838cdd0",
+      "source": "Thermostatic/frontier-synthetic-images-2026 (Hugging Face dataset viewer cached asset)",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "generated/glm_image.jpg",
+      "generator": "GLM-Image",
+      "source_dataset": "Qwen-Image-Bench",
+      "source_license": "Apache-2.0",
+      "source_repo": "Qwen/Qwen-Image-Bench",
+      "prompt": "A disassembled mechanical watch sits on a black workbench. A watchmaker uses tweezers to pick up a gear. A close-up of the tweezers picking up the gear reveals the silver and dark gray tones, the precise structure of the components, and the clear details of the metal edges.",
+      "sample_id": "e7dea713a1ca6570cb95ba4af6af4cc67c8362e8a5cad37c233de241020dce19",
+      "source": "Thermostatic/frontier-synthetic-images-2026 (Hugging Face dataset viewer cached asset)",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "generated/flux2_max.jpg",
+      "generator": "FLUX.2_max",
+      "source_dataset": "Qwen-Image-Bench",
+      "source_license": "Apache-2.0",
+      "source_repo": "Qwen/Qwen-Image-Bench",
+      "prompt": "A disassembled mechanical watch sits on a black workbench. A watchmaker uses tweezers to pick up a gear. A close-up of the tweezers picking up the gear reveals the silver and dark gray tones, the precise structure of the components, and the clear details of the metal edges.",
+      "sample_id": "c89b5e9a4f91db035316b1e4d2eb076a6261e667f372f33d782815cb6358108a",
+      "source": "Thermostatic/frontier-synthetic-images-2026 (Hugging Face dataset viewer cached asset)",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "real": [
+    {
+      "file": "real/alps.jpg",
+      "title": "File:Fronalpstock big.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg",
+      "note": "Wikimedia Commons featured landscape photograph",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Hannes_R%C3%B6st\" title=\"User:Hannes Röst\">Hannes Röst</a>",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "real/dog_blanket.jpg",
+      "picsum_id": 1025,
+      "author": "Matthew Wiebe",
+      "source": "https://picsum.photos/id/1025/info",
+      "note": "Photo from Lorem Picsum's curated Unsplash-derived catalog; pre-existing photograph used only as a real-image smoke fixture"
+    },
+    {
+      "file": "real/misty_landscape.jpg",
+      "picsum_id": 1062,
+      "author": "Matthew Wiebe",
+      "source": "https://picsum.photos/id/1062/info",
+      "note": "Photo from Lorem Picsum's curated Unsplash-derived catalog; pre-existing photograph used only as a real-image smoke fixture"
+    },
+    {
+      "file": "real/waterfall.jpg",
+      "picsum_id": 1039,
+      "author": "Andrew Coelho",
+      "source": "https://picsum.photos/id/1039/info",
+      "note": "Photo from Lorem Picsum's curated Unsplash-derived catalog; pre-existing photograph used only as a real-image smoke fixture"
+    },
+    {
+      "file": "real/portrait.jpg",
+      "picsum_id": 64,
+      "author": "Alexander Shustov",
+      "source": "https://picsum.photos/id/64/info",
+      "note": "Photo from Lorem Picsum's curated Unsplash-derived catalog; pre-existing photograph used only as a real-image smoke fixture"
+    },
+    {
+      "file": "real/20260715165058.png",
+      "sha256": "7ef4165979d5cee18447e9d1003c3f95c5433cfe7221d58298973653d35a810c",
+      "note": "User-provided original PNG from the 2026-12-18 C2PA report. Used only as a structural-metadata false-positive regression fixture; it is a screenshot-like game image, not a real-photograph ground-truth claim. Containers: IHDR x1, IDAT x595, IEND x1; no C2PA manifest.",
+      "source": "User workspace tests/fixtures/real (original attached by user for investigation)"
+    }
+  ],
+  "c2pa_samples": [
+    {
+      "file": "c2pa/C.jpg",
+      "sha256": "a2d14755db55de67a47c04090340d8266e892367be4104a45626d7a6fa6e9ffd",
+      "source": "https://github.com/contentauth/c2pa-rs/tree/main/sdk/tests/fixtures/C.jpg",
+      "via": "https://unstone.github.io/digital-watermarking/pages/c2pa/",
+      "note": "Official c2pa-rs test fixture signed by make_test_images/0.33.1 with test signer C2PA Signer (certificate untrusted by default). active manifest: c2pa.created, digitalSourceType algorithmicMedia; author John Doe. Used as a real signed C2PA sample for local validation, not as a real-world authenticity claim."
+    },
+    {
+      "file": "c2pa/CA.jpg",
+      "sha256": "e71bff58fc57640803e6e65f7534e2fb0c2f99018c85276cc14b30f04427cc76",
+      "source": "https://github.com/contentauth/c2pa-rs/tree/main/sdk/tests/fixtures/CA.jpg",
+      "via": "https://unstone.github.io/digital-watermarking/pages/c2pa/",
+      "note": "Official c2pa-rs edited test fixture signed by make_test_images/0.33.1 with test signer (certificate untrusted by default). active manifest: c2pa.opened then c2pa.color_adjustments; ingredient A.jpg (parentOf); no AI source declaration. Used as a real signed C2PA edit-chain sample."
+    }
+  ]
+}
