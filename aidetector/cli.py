@@ -11,7 +11,6 @@ import sys
 import time
 from pathlib import Path
 
-from . import __version__
 from .config import (
     APP_ROOT,
     ENGINE_ORDER,
@@ -193,7 +192,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             good = check["exists"] and check["hash_ok"] is not False
             if check.get("required") and not good:
                 core_ok = False
-            print(f"{ok_mark if good else bad_mark} {check['model_name']} / {Path(check['file']).name}  {Path(check['file']).stat().st_size / 1048576:.1f} MiB" if check["exists"] and good else f"{bad_mark} {check['model_name']} / {Path(check['file']).name}  缺失或校验失败")
+            model_path = Path(check["path"])
+            print(f"{ok_mark if good else bad_mark} {check['model_name']} / {model_path.name}  {model_path.stat().st_size / 1048576:.1f} MiB" if check["exists"] and good else f"{bad_mark} {check['model_name']} / {model_path.name}  缺失或校验失败")
     except Exception as exc:
         core_ok = False
         print(f"{bad_mark} 模型清单或文件异常：{exc}")

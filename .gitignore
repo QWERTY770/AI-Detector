@@ -14,6 +14,11 @@ _research_cache/
 reports/
 *.part
 
+# Python packaging artifacts
+build/
+dist/
+*.egg-info/
+
 # Large model files
 community_forensics
 smogy

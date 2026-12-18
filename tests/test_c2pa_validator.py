@@ -114,7 +114,7 @@ def test_tampered_ai_manifest_is_invalid_and_does_not_raise_ai_evidence(tmp_path
 
 
 def test_native_reader_no_manifest_and_offline_mode_do_not_claim_c2pa():
-    result = inspect_c2pa(FIXTURES / "real" / "20260715165058.png")
+    result = inspect_c2pa(FIXTURES / "real" / "alps.jpg")
     assert result["validator"]["available"] is True
     assert result["manifest_present"] is False
     assert result["validation_state"] is None

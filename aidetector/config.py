@@ -7,11 +7,12 @@ import os
 from pathlib import Path
 from typing import Any
 
+from . import __version__
 from .errors import ConfigError
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 APP_NAME = "AIDetector"
-VERSION = "1.0.0"
+VERSION = __version__
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "network": {

@@ -126,8 +126,9 @@ Config shape (three independently configured slots):
 `aidetector/c2pa_validator.py` (new, native validation)
 
 - `inspect_c2pa(path)` loads the official CAI `c2pa-python 0.39.1` bindings
-  (native SDK 0.92.4, wheel vendored in `vendor/`; `requirements.txt` pins
-  it). `aidetector/__init__.py` adds `vendor/` to `sys.path` when present.
+  (native SDK 0.92.4, wheel vendored in `vendor/`; `pyproject.toml` pins
+  `c2pa-python==0.39.1` in `project.dependencies`). `aidetector/__init__.py`
+  adds `vendor/` to `sys.path` when present.
 - Creates `Settings.from_dict({"verify": {"remote_manifest_fetch": False}})`
   and a `Context`; reads the file locally with `Reader`, then closes both.
   No network fetch/OCSP is requested. `ManifestNotFound` becomes
@@ -470,3 +471,24 @@ NaN/Infinity); API keys and local absolute paths are not stored. Optional
 - Changing prompts/profiles should bump `PROMPT_VERSION`/`FUSION_VERSION` and
   update fixture + streaming tests. Keep failure/pending tests; they guarantee
   partial results and progressive behaviour remain useful.
+
+## 10. 打包、依赖与版本（1.0.1）
+
+- `pyproject.toml` is the metadata source for the setuptools build: project
+  name `aidetector`, version `1.0.1`, `requires-python >=3.10`, runtime
+  dependencies (including `PyQt5` and the pinned `c2pa-python==0.39.1`), a
+  `dev` extra with `pytest` (and `tomli` on Python 3.10), and the `aidetector`
+  console script mapped to `aidetector.cli:main`. The old `requirements.txt`
+  dependency list is gone.
+- Install from the repository root with `python -m pip install -e .` (add
+  `.[dev]` for tests). Editable mode is deliberate: `config.APP_ROOT` is the
+  parent of the imported `aidetector/` package, and `models/`, `vendor/`,
+  `config.example.json`, key files and `reports/` remain in that checkout.
+  A regular wheel contains the Python package only, not those runtime assets.
+- `aidetector.__version__` reads the installed distribution metadata and falls
+  back to `1.0.1` when running directly from an uninstalled source checkout.
+  `config.VERSION` is an alias to it, so CLI, GUI, HTTP User-Agent and report
+  `tool.version` all expose the same value. `tests/test_cli.py` checks the
+  pyproject version, `__version__` and `config.VERSION` agree.
+- `tests/test_cli.py` (and the test suite) need the optional `dev` dependency.
+  Packaging artifacts such as `build/`, `dist/` and `*.egg-info/` are ignored.

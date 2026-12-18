@@ -43,6 +43,7 @@ def verify_models(settings: dict, verify_hashes: bool = True) -> list[dict]:
                 "model_id": model_id,
                 "model_name": model.get("name", model_id),
                 "file": file_entry["path"],
+                "path": str(path),
                 "exists": path.exists(),
                 "expected_sha256": file_entry.get("sha256"),
                 "actual_sha256": None,
@@ -108,4 +109,3 @@ def download_models(
     finally:
         session.close()
     return errors
-

@@ -20,7 +20,7 @@
 
 ## 2. C2PA 原生验证器实测
 
-库：官方 Content Authenticity Initiative `c2pa-python 0.39.1`，原生 SDK 0.92.4；MIT OR Apache-2.0。Windows x64 wheel（8.74 MiB）+ `toml 0.10.2` MIT 解包到 `vendor/`，约 **23.93 MiB**。`aidetector/__init__.py` 在存在时把 `vendor/` 放上 `sys.path`；`requirements.txt` 也固定 `c2pa-python==0.39.1`。`Settings` 显式设置 `verify.remote_manifest_fetch=false` 并用 `Context`/`Reader` 本地读取后关闭；`ManifestNotFound` 视为无清单而非错误。未新装 cryptography/requests/certifi（本机已有）。
+库：官方 Content Authenticity Initiative `c2pa-python 0.39.1`，原生 SDK 0.92.4；MIT OR Apache-2.0。Windows x64 wheel（8.74 MiB）+ `toml 0.10.2` MIT 解包到 `vendor/`，约 **23.93 MiB**。`aidetector/__init__.py` 在存在时把 `vendor/` 放上 `sys.path`；`pyproject.toml` 的 `project.dependencies` 也固定 `c2pa-python==0.39.1`（以及 `toml>=0.10.2`）。`Settings` 显式设置 `verify.remote_manifest_fetch=false` 并用 `Context`/`Reader` 本地读取后关闭；`ManifestNotFound` 视为无清单而非错误。未新装 cryptography/requests/certifi（本机已有）。
 
 样本来自 digital-watermarking C2PA 页面的两张 c2pa-rs fixtures（`tests/fixtures/c2pa/C.jpg` SHA-256 `a2d14755db55de67a47c04090340d8266e892367be4104a45626d7a6fa6e9ffd`，`CA.jpg` SHA-256 `e71bff58fc57640803e6e65f7534e2fb0c2f99018c85276cc14b30f04427cc76`）：
 
@@ -126,7 +126,7 @@ AI 来源匹配规则与 digital-watermarking 一致：`trainedalgorithmicmedia`
 ## 8. 未验证 / 不能保证
 
 - **C2PA 信任边界**：原生验证器给出 Valid/Trusted/Invalid；当前没有自定义信任锚 UI 或企业 PKI 导入，按 SDK 默认信任设置判断。`Valid` 并非 `Trusted`；`Trusted` 还需要签名者证书链受信任。未验证远程清单/时间戳在线（已禁用远程清单抓取和 OCSP 依赖），无清单的文件不能证明“没有 C2PA”之外的任何事实，清单断言也不自动是事实。
-- **C2PA 支持格式**由 c2pa-python/原生 SDK 决定；未知/不支持的容器不会声称已通过验证。当前内嵌 vendor 是 Windows x64 轮子；其他平台应按 `requirements.txt` 用 pip 安装相应平台的 c2pa-python wheel。
+- **C2PA 支持格式**由 c2pa-python/原生 SDK 决定；未知/不支持的容器不会声称已通过验证。当前内嵌 vendor 是 Windows x64 轮子；其他平台按 `pyproject.toml` 执行 `python -m pip install -e .`，由 pip 安装相应平台的 `c2pa-python==0.39.1` wheel。
 - **C2PA 不是准确率校准器**：有验证通过的 AI 声明时元数据引擎给 p=0.97 的专家启发式证据；如果同一图有矛盾像素/其他模型结果，最终仍由分层融合综合。
 - 在线服务可用性/模型分数波动大；最新 deep 三个视觉模型分数为 86/43/69，说明它们是意见而非真值。某些在线来源经常限额失败，工具保证部分结果与降级，不保证每家成功。
 - 配置：后台网关必须兼容 OpenAI Chat Completions（`base_url` + `/chat/completions` + `model` + `Authorization: Bearer`）；不兼容供应商特有参数/Responses API。`/models` 需 OpenAI 风格列表，缺少只让 doctor 警告。
@@ -146,3 +146,10 @@ python -m aidetector scan tests/fixtures/real/20260715165058.png --mode balanced
 ```
 
 提示：`--engines` 只接受新角色 ID `screening,light,flagship`；旧 `deepseek,sol,astra` 已移除。要测试自己的服务，可将 `config.example.json` 复制为 `config.json` 并只改对应插槽的 `base_url`/`model`/Key。
+
+## 10. v1.0.1 打包迁移复验（2026-12-18）
+
+- 依赖声明由 `requirements.txt` 迁至 `pyproject.toml`：原 7 项运行时依赖全部保留在 `project.dependencies`，新增 `dev` extra（`pytest>=8`；Python 3.10 另加 `tomli>=2`）和 `aidetector = aidetector.cli:main` 控制台入口，旧 `requirements.txt` 已删除。
+- 版本统一为 **1.0.1**：`pyproject.toml` 声明发行版本，`aidetector.__version__` 通过 `importlib.metadata` 读取已安装元数据，未安装的源码运行回退到同值；`config.VERSION` 直接引用它，CLI `--version`、GUI 版本标记、HTTP User-Agent 与报告 `tool.version` 同步。`tests/test_cli.py` 新增断言校验 pyproject、`__version__`、`config.VERSION` 与 CLI 输出一致。
+- 打包验证：Python 3.13.14 / setuptools 84.0.0 成功构建 `aidetector-1.0.1-py3-none-any.whl`（约 0.1 MiB，仅含 Python 包，无模型/vendor 资源；METADATA 含全部 7 项运行时 `Requires-Dist`、`dev` extra 的 `pytest`/`tomli` 条件依赖与版本 1.0.1）。在新建的 `--system-site-packages` venv 中执行 `pip install --no-build-isolation --no-deps -e .` 成功；从仓库外运行所装 `aidetector.exe --version` 与 `python -m aidetector --version` 均输出 `AIDetector 1.0.1`，`importlib.metadata.version("aidetector")` 返回 `1.0.1`。
+- 从仓库外运行已安装的 `aidetector doctor --offline`：本地核心可用，8 个模型文件的 SHA-256 全部通过；已安装入口离线扫描 `tests/fixtures/generated/flux2_pro.jpg` 得 95%、`tool.version=1.0.1`、`partial=false`。复验同时发现并修复 `doctor` 在非项目工作目录显示模型大小时对相对路径调用 `stat()` 的问题（`verify_models` 结果附带绝对 `path`）。

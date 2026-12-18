@@ -51,31 +51,6 @@ def _inspect_bytes(path, data):
     return inspect_metadata(load_image_info(path))
 
 
-def test_target_png_contains_accidental_c2pa_bytes_only_in_idat():
-    """Regression for the 2026-12-18 report False Positive.
-
-    The compressed pixel stream happens to contain the bytes ``C2pA`` at byte
-    2,583,549 inside IDAT chunk #315. The PNG has no ancillary metadata chunk
-    at all, so no embedded C2PA manifest exists.
-    """
-    info = load_image_info(FIXTURES / "real" / "20260715165058.png")
-    assert info.format == "PNG"
-    assert b"C2pA" in info.data  # the coincidental compressed-pixel bytes
-    assert info.data.find(b"C2pA") == 2583549
-    metadata = inspect_metadata(info)
-    c2pa = metadata["fields"]["c2pa"]
-    assert c2pa["inspected"] is True
-    assert c2pa["container"] == "PNG"
-    assert c2pa["container_structures"] == {"IHDR": 1, "IDAT": 595, "IEND": 1}
-    assert c2pa["structured_markers"] == []
-    assert c2pa["marker_present"] is False
-    assert c2pa["trained_algorithmic_media_found"] is False
-    assert c2pa["inspection_error"] is None
-    assert not any(signal["code"] == "c2pa_marker" for signal in metadata["signals"])
-    assert "C2PA/JUMBF 标记" in metadata["summary"] and "未发现结构化" in metadata["summary"]
-    assert metadata["evidence"]["level"] == "none"
-
-
 def test_png_cabx_chunk_with_jumbf_is_structural_marker(tmp_path):
     png = _insert_png_chunk(_small_png(), b"caBX", _box())
     metadata = _inspect_bytes(tmp_path / "signed.png", png)

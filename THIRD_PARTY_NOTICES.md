@@ -116,16 +116,17 @@ source labels are not an independent authenticity certificate.
   `vendor/toml-0.10.2.dist-info/LICENSE` and
   `vendor/licenses/toml-LICENSE.txt`.
 
-Both are listed with the same pins in `requirements.txt`; the vendored copies
-let offline C2PA validation run without changing the machine's Python
-environment.
+Both constraints are declared in `pyproject.toml` under `project.dependencies`
+(`c2pa-python==0.39.1`, `toml>=0.10.2`); the vendored copies let offline C2PA
+validation run without changing the machine's Python environment.
 
-### Installed separately
+### Declared in `pyproject.toml`
 
-Requests, Pillow, NumPy, ONNX Runtime, and PyQt5, plus pytest for the test suite;
-the vendored c2pa-python also imports `cryptography`, `certifi`, `requests` and
-`toml`. They remain under their own licenses. No PyTorch/Transformers
-dependency is needed to run the tool.
+Requests, Pillow, NumPy, ONNX Runtime, and PyQt5 are runtime dependencies in
+`project.dependencies`; pytest (plus `tomli` on Python 3.10) is in the optional
+`dev` extra. The vendored c2pa-python also imports `cryptography`, `certifi`,
+`requests` and `toml`. They remain under their own licenses. No
+PyTorch/Transformers dependency is needed to run the tool.
 
 ## Research references
 

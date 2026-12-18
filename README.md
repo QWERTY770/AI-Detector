@@ -8,12 +8,15 @@
 
 ## 立即使用
 
-使用以下命令安装 Python 依赖和 ONNX 模型文件。无需 GPU，也不需要为了运行而导入 PyTorch/Transformers。
+当前版本 **1.0.1**，需要 Python 3.10+。项目用 `pyproject.toml` 统一声明依赖、版本和 `aidetector` 命令入口。请在项目根目录以可编辑模式安装，再校验/补全 ONNX 模型文件。无需 GPU，也不需要为了运行而导入 PyTorch/Transformers。
 
 ```powershell
-pip install -r requirements.txt
-python -m aidetector install-models
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m aidetector install-models
 ```
+
+> 请使用 `-e`（editable）安装：`models/`、`vendor/`、`config.example.json` 和密钥文件都在源码树中按项目根目录读取，普通 wheel 不会包含这些运行时资源。需要运行自动化测试时改装开发依赖：`.\.venv\Scripts\python.exe -m pip install -e ".[dev]"`（额外安装 `pytest`，Python 3.10 还会安装 `tomli`）。激活虚拟环境后可直接写 `python` / `aidetector`；安装好的 `aidetector` 命令行入口与 `python -m aidetector` 等价，下文沿用后者。
 
 ### 桌面 GUI（推荐）
 
@@ -164,7 +167,7 @@ python -m aidetector install-models
 
 ### 已集成官方 C2PA 验证器
 
-工具现在内嵌 CAI 官方 [c2pa-python 0.39.1](https://github.com/contentauth/c2pa-python)（原生 SDK 0.92.4，约 24 MiB 解包体积；Windows x64 轮子与 `toml` 放在 `vendor/`，也列入 `requirements.txt`）。元数据引擎会在本机：
+工具现在内嵌 CAI 官方 [c2pa-python 0.39.1](https://github.com/contentauth/c2pa-python)（原生 SDK 0.92.4，约 24 MiB 解包体积；Windows x64 轮子与 `toml` 放在 `vendor/`，同时在 `pyproject.toml` 的 `project.dependencies` 中声明 `c2pa-python==0.39.1` 与 `toml>=0.10.2`）。元数据引擎会在本机：
 
 - 读取并验证内嵌 Content Credentials manifest store，强制关闭 `verify.remote_manifest_fetch`，不会为验证访问网络；
 - 读取活动清单的 `claim_generator`、签名信息、作者、素材/父级 ingredients、动作链（`c2pa.created`、`c2pa.edited`、`c2pa.color_adjustments` 等）、`digitalSourceType` 和验证状态/代码；
@@ -188,6 +191,7 @@ python -m aidetector install-models
 - **真实照片 balanced（11 个来源，含 light、不含 flagship）**：Wikimedia Commons 的 Fronalpstock 实拍照，最新一轮 **9.6 秒**；0.43 秒先显示 1%，随后更新至 2%、4%；最终 **4%「未发现明显 AI 生成证据」**、high 一致性；WasItAI / isGenAI / Hussein 失败，Illuminarty、RAIW、SDXL、初筛与轻量视觉等 **7 个有效数值来源**完成，标明部分结果。报告见 [reports/demo-real-balanced.json](reports/demo-real-balanced.json) / [HTML](reports/demo-real-balanced.html)。
 - **误报截图复扫**：旧报告对应的原图用新版 balanced 重新扫描（含原生验证器），结果 **39%「证据不足，无法判定」**、6 个有效数值来源；`manifest_present=false`、`validation_state=null`，元数据确认无 C2PA/JUMBF 标记。见上文 C2PA 小节及 [修复后报告](reports/20260715165058-c2pa-fixed.html)。
 - **资源实测**：全新离线进程峰值常驻内存约 590 MiB（含 ORT/NumPy/Pillow），无需 GPU。项目总硬盘空间占用约 0.4 GB。
+- **v1.0.1 打包复验**：成功构建 `aidetector-1.0.1` wheel，并在隔离 venv 中实际验证 `pip install -e .`、`aidetector --version`、`aidetector doctor --offline` 与已安装入口的离线扫描（95%，`tool.version=1.0.1`）。
 
 更详细的时间线、逐夹具表、测试项与限制见 [验证记录](docs/VALIDATION.md)。
 
@@ -249,13 +253,14 @@ python -m aidetector install-models
 
 `python -m aidetector doctor` 会检查：Python/依赖、CPU/内存、两个模型文件和 SHA-256、每个视觉插槽的 `base_url`/`model`/Key 来源（Key 不回显）、解析出的代理、Hugging Face/各在线来源/各视觉 API 的可达性及所配置模型是否在列表里。`doctor` 只做 GET / 健康检查，不上传图片；它只能确认站点/接口当下在线，不代表实际检测一定成功。
 
-如果迁移到另一台机器，请保留 `models/`，安装 `pip install -r requirements.txt`。若丢失模型，运行 `python -m aidetector install-models`；下载地址固定在 manifest 的 Hugging Face revision 上，并逐个核对 SHA-256。
+如果迁移到另一台机器，请保留 `models/`，在项目根目录执行 `python -m pip install -e .`（依赖来自 `pyproject.toml`）。若丢失模型，运行 `python -m aidetector install-models`；下载地址固定在 manifest 的 Hugging Face revision 上，并逐个核对 SHA-256。
 
 ## 目录
 
 ```text
 AIDetector/
 ├─ AIDetector.cmd / AIDetector-GUI.cmd  Windows 启动器
+├─ pyproject.toml                项目元数据、依赖与命令行入口（版本 1.0.1）
 ├─ aidetector/                   CLI、GUI、取证、融合、在线/API 引擎
 ├─ models/
 │  ├─ MANIFEST.json             固定修订、URL、SHA-256、许可证
